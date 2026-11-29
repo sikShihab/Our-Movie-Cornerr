@@ -55,11 +55,15 @@ export const notifyPartner = createServerFn({ method: "POST" })
 
     if (eligible.length === 0) return { sent: 0 };
 
+    if (!process.env.VAPID_PUBLIC_KEY || !process.env.VAPID_PRIVATE_KEY) {
+      return { sent: 0 };
+    }
+
     const webpush = (await import("web-push")).default;
     webpush.setVapidDetails(
       process.env.VAPID_SUBJECT || "mailto:hello@example.com",
-      process.env.VAPID_PUBLIC_KEY!,
-      process.env.VAPID_PRIVATE_KEY!,
+      process.env.VAPID_PUBLIC_KEY,
+      process.env.VAPID_PRIVATE_KEY,
     );
 
     const payload = JSON.stringify({ title: data.title, body: data.body, url: data.url, tag: data.tag });
