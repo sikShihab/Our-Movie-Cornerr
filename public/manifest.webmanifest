@@ -1,0 +1,15 @@
+{
+  "name": "Our Movie Corner",
+  "short_name": "Movie Corner",
+  "description": "A private Netflix-style movie companion built for two.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a0a14",
+  "theme_color": "#1a0a14",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
